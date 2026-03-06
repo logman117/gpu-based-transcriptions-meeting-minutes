@@ -1,0 +1,46 @@
+# Environment & secrets
+.env
+*.env.local
+talkdesk_token_cache.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Audio files
+*.mp3
+*.m4a
+*.wav
+*.flac
+*.ogg
+*.wma
+*.webm
+*.mp4
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Model cache
+*.bin
+*.safetensors
+
+# Output
+output/
