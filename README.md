@@ -253,6 +253,29 @@ print(f"Arousal: {result.arousal:.2f}  Valence: {result.valence:.2f}")
 
 ---
 
+## Testing
+
+63 tests covering all modules with full mocking of GPU/API dependencies -- runs anywhere, no GPU or API keys needed.
+
+```bash
+pip install pytest
+python -m pytest tests/ -v
+```
+
+**Test coverage by module:**
+
+| Test File | Module | Tests | What's Tested |
+|-----------|--------|-------|---------------|
+| `test_meeting_transcriber.py` | meeting-transcriber | 9 | Transcription output, Claude API calls, retry logic, markdown generation, CLI parsing |
+| `test_transcription.py` | transcription | 14 | Language routing (EN vs multilingual), CPU fallback, model loading, batch threshold, VRAM scaling, stats |
+| `test_ai_enrichment.py` | ai-enrichment | 18 | JSON parsing (direct, markdown, surrounded), rate limiting, retries, timeouts, sentiment serialization |
+| `test_voice_sentiment.py` | voice-sentiment | 12 | Emotion mapping bounds, arousal/valence values, audio truncation, batch error handling |
+| `test_speech_to_text.py` | speech-to-text | 6 | Language list validation (BCP 47 format), API key requirement, config defaults |
+
+All external dependencies (faster-whisper, torch CUDA, Claude API, Azure SDK) are mocked so tests run in ~5 seconds on any machine.
+
+---
+
 ## Project Structure
 
 ```
@@ -279,6 +302,13 @@ print(f"Arousal: {result.arousal:.2f}  Valence: {result.valence:.2f}")
 ├── speech-to-text/               # Azure multi-language STT
 │   ├── speech_to_text.py
 │   └── requirements.txt
+│
+├── tests/                        # 63 unit tests (all mocked, no GPU needed)
+│   ├── test_meeting_transcriber.py
+│   ├── test_transcription.py
+│   ├── test_ai_enrichment.py
+│   ├── test_voice_sentiment.py
+│   └── test_speech_to_text.py
 │
 └── examples/
     └── meeting-processing/       # Real-world pipeline example
